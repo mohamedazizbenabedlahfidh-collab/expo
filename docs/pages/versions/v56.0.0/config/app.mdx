@@ -1,24 +1,140 @@
----
-title: app.json / app.config.js
-description: A reference of available properties in Expo app config.
-maxHeadingDepth: 5
----
 
-import { CodeSquare01Icon } from '@expo/styleguide-icons/outline/CodeSquare01Icon';
+import React from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet
+} from "react-native";
 
-import schema from '~/public/static/schemas/v56.0.0/app-config-schema.json';
-import AppConfigSchemaTable from '~/ui/components/AppConfigSchemaTable';
-import { BoxLink } from '~/ui/components/BoxLink';
+const tools = [
+  ["✨", "Création IA", "Créer des designs"],
+  ["👕", "Mockup textile", "Voir le dessin sur un T-shirt"],
+  ["🎨", "Séparation couleurs", "Préparer l'impression"],
+  ["📐", "Vector Studio", "Préparer les fichiers"],
+  ["📦", "Commandes", "Gérer les clients"],
+];
 
-The following is a list of properties that are available for you under the `"expo"` key in **app.json** or **app.config.json**. These properties can be passed to the top level object of **app.config.js** or **app.config.ts**.
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.logo}>
+          Print<Text style={{color:"#F59E0B"}}>AI</Text>
+        </Text>
+        <Text style={styles.subtitle}>
+          STUDIO DE SÉRIGRAPHIE
+        </Text>
+      </View>
 
-<BoxLink
-  title="Configuration with app config"
-  description="For information on app configuration, the differences between various app config files, and how to use them dynamically."
-  href="/workflow/configuration/"
-  Icon={CodeSquare01Icon}
-/>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>
+          Bienvenue sur PrintAI 👋
+        </Text>
 
-## Properties
+        <Text style={styles.desc}>
+          Crée, personnalise et prépare tes impressions textiles.
+        </Text>
 
-<AppConfigSchemaTable schema={schema} />
+        <Text style={styles.section}>
+          Que souhaites-tu faire ?
+        </Text>
+
+        {tools.map((tool, index) => (
+          <TouchableOpacity
+            key={index}
+            style={styles.card}
+            onPress={() => alert(tool[1] + " : bientôt disponible !")}
+          >
+            <Text style={styles.icon}>{tool[0]}</Text>
+            <View style={{flex:1}}>
+              <Text style={styles.cardTitle}>{tool[1]}</Text>
+              <Text style={styles.cardDesc}>{tool[2]}</Text>
+            </View>
+            <Text style={styles.arrow}>›</Text>
+          </TouchableOpacity>
+        ))}
+
+        <Text style={styles.footer}>
+          PrintAI © 2026
+        </Text>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#111827",
+  },
+  header: {
+    padding: 24,
+    borderBottomWidth: 1,
+    borderBottomColor: "#374151",
+  },
+  logo: {
+    fontSize: 32,
+    fontWeight: "900",
+    color: "white",
+  },
+  subtitle: {
+    color: "#9CA3AF",
+    fontSize: 10,
+    letterSpacing: 3,
+  },
+  content: {
+    padding: 20,
+    paddingBottom: 40,
+  },
+  title: {
+    color: "white",
+    fontSize: 24,
+    fontWeight: "bold",
+    marginTop: 15,
+  },
+  desc: {
+    color: "#9CA3AF",
+    marginTop: 10,
+    lineHeight: 22,
+  },
+  section: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+    marginTop: 30,
+    marginBottom: 15,
+  },
+  card: {
+    backgroundColor: "#1F2937",
+    padding: 17,
+    borderRadius: 14,
+    marginBottom: 12,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  icon: {
+    fontSize: 28,
+    marginRight: 15,
+  },
+  cardTitle: {
+    color: "white",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+  cardDesc: {
+    color: "#9CA3AF",
+    fontSize: 12,
+    marginTop: 5,
+  },
+  arrow: {
+    color: "#F59E0B",
+    fontSize: 27,
+  },
+  footer: {
+    color: "#6B7280",
+    textAlign: "center",
+    marginTop: 25,
+  },
+});
